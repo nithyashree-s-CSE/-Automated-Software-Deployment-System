@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeployFlow | Automated Deployment System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <h2>DeployFlow</h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link active">▦ Dashboard</a>
+            <a href="#pipeline" class="nav-link">⇄ CI/CD Pipeline</a>
+            <a href="#deployments" class="nav-link">◷ Deployments</a>
+            <a href="#system" class="nav-link">⚙ System Status</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <h4>Developer</h4>
+                    <small>Project Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Deployment Dashboard</h1>
+                <p>Monitor and manage your software deployment pipeline.</p>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div>
+                <p class="welcome-label">DEVOPS AUTOMATION PLATFORM</p>
+
+                <h2>Welcome to DeployFlow 🚀</h2>
+
+                <p>
+                    Automate your software testing, building
+                    and deployment process.
+                </p>
+            </div>
+
+            <div class="welcome-icon">⚡</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⇄</div>
+                <p>Total Deployments</p>
+                <h2>{{ deployments|length }}</h2>
+                <small>Recorded deployments</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Successful Deployments</p>
+                <h2>
+                    {{ deployments|selectattr('status', 'equalto', 'Success')|list|length }}
+                </h2>
+                <small>Successful releases</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⚙</div>
+                <p>Pipeline Status</p>
+                <h2>Ready</h2>
+                <small>Waiting for code changes</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◉</div>
+                <p>Environment</p>
+                <h2>Production</h2>
+                <small>Deployment target</small>
+            </div>
+
+        </section>
+
+
+        <!-- PIPELINE -->
+        <section class="panel" id="pipeline">
+
+            <div class="section-heading">
+                <div>
+                    <h2>CI/CD Pipeline</h2>
+                    <p>Automated software delivery workflow</p>
+                </div>
+
+                <span class="badge">Pipeline Ready</span>
+            </div>
+
+            <div class="pipeline">
+
+                <div class="pipeline-step">
+                    <div class="step-icon">01</div>
+                    <h3>Code</h3>
+                    <p>Source Code</p>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon">02</div>
+                    <h3>Build</h3>
+                    <p>Application Build</p>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon">03</div>
+                    <h3>Test</h3>
+                    <p>Automated Testing</p>
+                </div>
+
+                <div class="connector"></div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon">04</div>
+                    <h3>Deploy</h3>
+                    <p>Cloud Deployment</p>
+                </div>
+
+            </div>
+
+            <div class="pipeline-note">
+                <span class="status-dot"></span>
+                Pipeline is configured for automation.
+                Connect GitHub Actions to execute the workflow.
+            </div>
+
+        </section>
+
+
+        <!-- DEPLOYMENT HISTORY -->
+        <section class="panel" id="deployments">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recent Deployments</h2>
+                    <p>Overview of deployment activity</p>
+                </div>
+
+                <span class="badge">Deployment History</span>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Version</th>
+                            <th>Environment</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for deployment in deployments %}
+
+                        <tr>
+                            <td>{{ deployment.version }}</td>
+
+                            <td>{{ deployment.environment }}</td>
+
+                            <td>
+                                <span class="success">
+                                    ● {{ deployment.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ deployment.time }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM STATUS -->
+        <section class="panel" id="system">
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Health</h2>
+                    <p>Application availability</p>
+                </div>
+            </div>
+
+            <div class="system-grid">
+
+                <div class="system-item">
+                    <span>Application</span>
+                    <strong class="online">● Online</strong>
+                </div>
+
+                <div class="system-item">
+                    <span>Backend Server</span>
+                    <strong class="online">● Running</strong>
+                </div>
+
+                <div class="system-item">
+                    <span>Deployment Service</span>
+                    <strong class="online">● Ready</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Automated Software Deployment System
+            <span> | Powered by Flask & DevOps</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
